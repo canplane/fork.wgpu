@@ -1032,10 +1032,14 @@ impl super::CapabilitiesQuery {
                 ],
             ),
             // https://developer.apple.com/metal/Metal-Feature-Set-Tables.pdf#page=4
-            supports_binary_archives: family_check
-                && (metal3
-                    || device.supportsFamily(MTLGPUFamily::Apple3)
-                    || device.supportsFamily(MTLGPUFamily::Mac2)),
+            supports_binary_archives: available!(
+                macos = 11.0,
+                ios = 14.0,
+                tvos = 14.0,
+                visionos = 1.0
+            ) && (metal3
+                || device.supportsFamily(MTLGPUFamily::Apple3)
+                || device.supportsFamily(MTLGPUFamily::Mac2)),
             // This is just trusted blindly since docs referencing supports_any have been removed
             // but we don't want to remove feature support.
             supports_arrays_of_textures: Self::supports_any(
